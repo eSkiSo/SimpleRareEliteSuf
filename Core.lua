@@ -81,6 +81,10 @@ local function OnEvent(self, event, arg1)
 		local class = UnitIsPlayer('target') and select(2, UnitClass('target'))
 		local targetClass = class or UnitClassification('target')
 
+		if issecretvalue and issecretvalue(targetClass) then
+		    return
+		end
+
 		if targetClass == 'worldboss' then
 			SetSimpleRareElite('worldboss.tga')
 		elseif targetClass == 'elite' then
